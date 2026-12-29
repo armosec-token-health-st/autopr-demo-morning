@@ -15,13 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # ARMO runtime protection. Keep this as the first step of the job.
-      - uses: armosec/runner-sensor-action@4858dba0b78ddfecf6c54384bc690a0c0effc5ef
+      - uses: armosec/runner-sensor-action@95ea82607346f124b378fe997cc0ccbf22522c52
         continue-on-error: true
         timeout-minutes: 2
         with:
           account-id: ${{ secrets.ARMO_ACCOUNT_ID }}
           access-key: ${{ secrets.ARMO_ACCESS_KEY }}
           api-url: api-dev.armosec.io
+          allow-self-hosted: 'true'
       # The code first.
       - uses: actions/checkout@v4
       - name: Build
@@ -35,12 +36,13 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
     # ARMO runtime protection. Keep this as the first step of the job.
-    - uses: armosec/runner-sensor-action@4858dba0b78ddfecf6c54384bc690a0c0effc5ef
+    - uses: armosec/runner-sensor-action@95ea82607346f124b378fe997cc0ccbf22522c52
       continue-on-error: true
       timeout-minutes: 2
       with:
         account-id: ${{ secrets.ARMO_ACCOUNT_ID }}
         access-key: ${{ secrets.ARMO_ACCESS_KEY }}
         api-url: api-dev.armosec.io
+        allow-self-hosted: 'true'
     - uses: actions/checkout@v4
     - run: echo "testing on $(uname -m)"
