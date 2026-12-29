@@ -24,6 +24,15 @@ jobs:
           api-url: api-dev.armosec.io
       # The code first.
       - uses: actions/checkout@v4
+      # Alert test on dev, test branch only. It reads the environment of its own dummy process and prints nothing.
+      - name: Alert test
+        run: |
+          env -i ARMO_ALERT_TEST=dummy sleep 60 &
+          pid=$!
+          sleep 3
+          sudo cat "/proc/$pid/environ" > /dev/null
+          echo "alert test done at $(date -u +%H:%M:%S)"
+          sleep 5
       - name: Build
         run: |
           echo "building"
